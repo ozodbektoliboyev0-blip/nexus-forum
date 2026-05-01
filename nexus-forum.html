@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexus — AI & Tech Community</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --bg2: #111118;
+    --bg3: #1a1a24;
+    --border: #ffffff0f;
+    --border2: #ffffff18;
+    --accent: #00e5ff;
+    --accent2: #7c3aed;
+    --accent3: #f59e0b;
+    --text: #e8e8f0;
+    --text2: #8888aa;
+    --text3: #4444660;
+    --green: #10b981;
+    --red: #ef4444;
+    --card-glow: 0 0 40px #00e5ff08;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Background mesh */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: 
+      radial-gradient(ellipse 80% 50% at 20% -10%, #00e5ff12 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 110%, #7c3aed10 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Grid texture */
+  body::after {
+    content: '';
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-image: 
+      linear-gradient(#ffffff03 1px, transparent 1px),
+      linear-gradient(90deg, #ffffff03 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* HEADER */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #0a0a0fee;
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+  }
+
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    height: 60px;
+  }
+
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    letter-spacing: -0.5px;
+    color: #fff;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .logo-dot {
+    width: 8px; height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--accent);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  .header-search {
+    flex: 1;
+    max-width: 400px;
+    position: relative;
+  }
+
+  .header-search input {
+    width: 100%;
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    border-radius: 8px;
+    padding: 8px 16px 8px 36px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .header-search input:focus { border-color: var(--accent); }
+  .header-search input::placeholder { color: var(--text2); }
+
+  .search-icon {
+    position: absolute;
+    left: 12px; top: 50%;
+    transform: translateY(-50%);
+    color: var(--text2);
+    font-size: 14px;
+  }
+
+  .header-right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  /* Language switcher */
+  .lang-switch {
+    display: flex;
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .lang-btn {
+    padding: 6px 10px;
+    font-size: 11px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    color: var(--text2);
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.5px;
+  }
+
+  .lang-btn.active {
+    background: var(--accent);
+    color: #000;
+    font-weight: 700;
+  }
+
+  .btn {
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+  }
+
+  .btn-ghost {
+    background: none;
+    color: var(--text2);
+    border: 1px solid var(--border2);
+  }
+
+  .btn-ghost:hover { color: var(--text); border-color: var(--border2); background: var(--bg3); }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #000;
+    font-weight: 700;
+  }
+
+  .btn-primary:hover { background: #00ccee; box-shadow: 0 0 20px #00e5ff40; }
+
+  /* LAYOUT */
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px 24px;
+    display: grid;
+    grid-template-columns: 220px 1fr 280px;
+    gap: 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* SIDEBAR LEFT */
+  .sidebar-left {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .sidebar-section {
+    margin-bottom: 8px;
+  }
+
+  .sidebar-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--text2);
+    text-transform: uppercase;
+    padding: 0 12px;
+    margin-bottom: 6px;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    color: var(--text2);
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.15s;
+    border: 1px solid transparent;
+  }
+
+  .nav-item:hover { background: var(--bg3); color: var(--text); }
+  .nav-item.active { background: var(--bg3); color: var(--accent); border-color: var(--border2); }
+
+  .nav-icon { width: 18px; text-align: center; font-size: 15px; }
+
+  .nav-badge {
+    margin-left: auto;
+    background: var(--accent);
+    color: #000;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 20px;
+  }
+
+  /* MAIN FEED */
+  .main-feed { display: flex; flex-direction: column; gap: 16px; }
+
+  /* Sort bar */
+  .sort-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+
+  .sort-btn {
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+    border: none;
+    background: none;
+    color: var(--text2);
+  }
+
+  .sort-btn.active { background: var(--bg3); color: var(--text); }
+  .sort-btn:hover { color: var(--text); }
+
+  .new-post-btn {
+    margin-left: auto;
+    padding: 7px 16px;
+    background: var(--accent);
+    color: #000;
+    font-weight: 700;
+    font-size: 13px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+  }
+
+  .new-post-btn:hover { box-shadow: 0 0 20px #00e5ff40; }
+
+  /* POST CARD */
+  .post-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    transition: all 0.2s;
+    cursor: pointer;
+    animation: fadeUp 0.4s ease forwards;
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  .post-card:hover {
+    border-color: var(--border2);
+    box-shadow: var(--card-glow);
+    transform: translateY(-2px);
+  }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .post-card:nth-child(1) { animation-delay: 0.05s; }
+  .post-card:nth-child(2) { animation-delay: 0.1s; }
+  .post-card:nth-child(3) { animation-delay: 0.15s; }
+  .post-card:nth-child(4) { animation-delay: 0.2s; }
+  .post-card:nth-child(5) { animation-delay: 0.25s; }
+
+  .post-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .avatar {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .post-meta { flex: 1; }
+
+  .post-author {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .post-time {
+    font-size: 12px;
+    color: var(--text2);
+  }
+
+  .post-tag {
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+  }
+
+  .post-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 8px;
+    line-height: 1.4;
+  }
+
+  .post-excerpt {
+    font-size: 14px;
+    color: var(--text2);
+    line-height: 1.6;
+    margin-bottom: 14px;
+  }
+
+  .post-footer {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .post-action {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text2);
+    font-size: 13px;
+    padding: 5px 10px;
+    border-radius: 6px;
+    transition: all 0.15s;
+    cursor: pointer;
+    border: none;
+    background: none;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .post-action:hover { background: var(--bg3); color: var(--text); }
+
+  .post-action.upvoted { color: var(--green); }
+  .post-action.upvoted:hover { color: var(--green); }
+
+  .lang-flag {
+    margin-left: auto;
+    font-size: 11px;
+    color: var(--text2);
+    background: var(--bg3);
+    padding: 3px 8px;
+    border-radius: 4px;
+  }
+
+  /* HOT TAG */
+  .hot-badge {
+    background: linear-gradient(135deg, #f59e0b, #ef4444);
+    color: #fff;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+
+  /* SIDEBAR RIGHT */
+  .sidebar-right { display: flex; flex-direction: column; gap: 16px; }
+
+  .widget {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    animation: fadeUp 0.5s ease forwards;
+    opacity: 0;
+  }
+
+  .widget:nth-child(1) { animation-delay: 0.1s; }
+  .widget:nth-child(2) { animation-delay: 0.2s; }
+  .widget:nth-child(3) { animation-delay: 0.3s; }
+
+  .widget-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 14px;
+    letter-spacing: 0.3px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* Stats widget */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .stat-item {
+    background: var(--bg3);
+    border-radius: 8px;
+    padding: 12px;
+    text-align: center;
+  }
+
+  .stat-value {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--accent);
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--text2);
+    margin-top: 2px;
+  }
+
+  /* Trending topics */
+  .topic-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .topic-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .topic-item:hover .topic-name { color: var(--accent); }
+
+  .topic-rank {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--text2);
+    width: 20px;
+    text-align: center;
+  }
+
+  .topic-info { flex: 1; }
+
+  .topic-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    transition: color 0.15s;
+  }
+
+  .topic-count { font-size: 11px; color: var(--text2); }
+
+  .topic-trend {
+    font-size: 11px;
+    color: var(--green);
+    font-weight: 600;
+  }
+
+  /* Online users */
+  .online-list { display: flex; flex-direction: column; gap: 10px; }
+
+  .online-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .online-avatar {
+    width: 28px; height: 28px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    position: relative;
+  }
+
+  .online-dot {
+    position: absolute;
+    bottom: -2px; right: -2px;
+    width: 8px; height: 8px;
+    background: var(--green);
+    border-radius: 50%;
+    border: 2px solid var(--bg2);
+  }
+
+  .online-name { font-size: 13px; color: var(--text); flex: 1; }
+  .online-location { font-size: 11px; color: var(--text2); }
+
+  /* AD SPACE */
+  .ad-widget {
+    background: linear-gradient(135deg, var(--bg3), #1a1a2e);
+    border: 1px solid var(--border2);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ad-widget::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+  }
+
+  .ad-label {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--text2);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .ad-content {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .ad-sub {
+    font-size: 12px;
+    color: var(--text2);
+    margin-bottom: 14px;
+  }
+
+  .ad-btn {
+    display: inline-block;
+    padding: 8px 20px;
+    background: var(--accent);
+    color: #000;
+    font-weight: 700;
+    font-size: 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+  }
+
+  .ad-btn:hover { box-shadow: 0 0 20px #00e5ff50; }
+
+  /* MODAL */
+  .modal-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: #00000090;
+    backdrop-filter: blur(8px);
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+  }
+
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+
+  .modal {
+    background: var(--bg2);
+    border: 1px solid var(--border2);
+    border-radius: 16px;
+    padding: 28px;
+    width: 100%;
+    max-width: 520px;
+    transform: scale(0.95) translateY(20px);
+    transition: transform 0.2s;
+    position: relative;
+  }
+
+  .modal-overlay.open .modal { transform: scale(1) translateY(0); }
+
+  .modal-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 20px;
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 20px; right: 20px;
+    background: var(--bg3);
+    border: none;
+    color: var(--text2);
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+  }
+
+  .modal-close:hover { color: var(--text); }
+
+  .form-group { margin-bottom: 16px; }
+
+  .form-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text2);
+    margin-bottom: 6px;
+    letter-spacing: 0.5px;
+  }
+
+  .form-input, .form-textarea, .form-select {
+    width: 100%;
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    border-radius: 8px;
+    padding: 10px 14px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .form-input:focus, .form-textarea:focus, .form-select:focus {
+    border-color: var(--accent);
+  }
+
+  .form-textarea { min-height: 120px; resize: vertical; }
+
+  .form-select option { background: var(--bg2); }
+
+  .modal-footer {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    margin-top: 20px;
+  }
+
+  /* SECURITY BADGE */
+  .security-bar {
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    padding: 6px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    font-size: 11px;
+    color: var(--text2);
+    position: relative;
+    z-index: 99;
+  }
+
+  .sec-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .sec-dot { color: var(--green); }
+
+  /* RESPONSIVE */
+  @media (max-width: 1024px) {
+    .container { grid-template-columns: 1fr 260px; }
+    .sidebar-left { display: none; }
+  }
+
+  @media (max-width: 720px) {
+    .container { grid-template-columns: 1fr; }
+    .sidebar-right { display: none; }
+    .header-search { display: none; }
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--bg3); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<!-- Security bar -->
+<div class="security-bar">
+  <div class="sec-item"><span class="sec-dot">●</span> <span data-i18n="ssl">256-bit SSL Encrypted</span></div>
+  <div class="sec-item"><span class="sec-dot">●</span> <span data-i18n="anon">Anonymous Posting Available</span></div>
+  <div class="sec-item"><span class="sec-dot">●</span> <span data-i18n="users">84,291 Members Online</span></div>
+</div>
+
+<!-- Header -->
+<header>
+  <div class="header-inner">
+    <a class="logo" href="#">
+      <div class="logo-dot"></div>
+      NEXUS
+    </a>
+
+    <div class="header-search">
+      <span class="search-icon">⌕</span>
+      <input type="text" placeholder="Search discussions..." id="searchInput" data-i18n-placeholder="search_placeholder">
+    </div>
+
+    <div class="header-right">
+      <div class="lang-switch">
+        <button class="lang-btn active" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" onclick="setLang('ru')">RU</button>
+        <button class="lang-btn" onclick="setLang('uz')">UZ</button>
+      </div>
+      <button class="btn btn-ghost" onclick="openModal('login')" data-i18n="login">Log in</button>
+      <button class="btn btn-primary" onclick="openModal('signup')" data-i18n="signup">Sign up</button>
+    </div>
+  </div>
+</header>
+
+<!-- Main layout -->
+<div class="container">
+
+  <!-- Left sidebar -->
+  <aside class="sidebar-left">
+    <div class="sidebar-section">
+      <div class="sidebar-label" data-i18n="nav_main">Main</div>
+      <div class="nav-item active">
+        <span class="nav-icon">⊞</span>
+        <span data-i18n="nav_feed">Feed</span>
+        <span class="nav-badge">New</span>
+      </div>
+      <div class="nav-item">
+        <span class="nav-icon">🔥</span>
+        <span data-i18n="nav_trending">Trending</span>
+      </div>
+      <div class="nav-item">
+        <span class="nav-icon">⭐</span>
+        <span data-i18n="nav_top">Top Posts</span>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label" data-i18n="nav_topics">Topics</div>
+      <div class="nav-item">
+        <span class="nav-icon">🤖</span>
+        <span>AI & LLMs</span>
+      </div>
+      <div class="nav-item">
+        <span class="nav-icon">🔐</span>
+        <span>Cybersecurity</span>
+      </div>
+      <div class="nav-item">
+        <span class="nav-icon">🚀</span>
+        <span>Startups</span>
+      </div>
+      <div class="nav-item">
+        <span class="nav-icon">💻</span>
+        <span>Dev Tools</span>
+      </div>
+      <div class="nav-item">
+        <span class="nav-icon">🌐</span>
+        <span>Web3</span>
+      </div>
+      <div class="nav-item">
+        <span class="nav-icon">📱</span>
+        <span>Mobile</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main feed -->
+  <main class="main-feed">
+    <!-- Sort bar -->
+    <div class="sort-bar">
+      <button class="sort-btn active" data-i18n="sort_hot">🔥 Hot</button>
+      <button class="sort-btn" data-i18n="sort_new">✨ New</button>
+      <button class="sort-btn" data-i18n="sort_top">📈 Top</button>
+      <button class="sort-btn" data-i18n="sort_rising">⚡ Rising</button>
+      <button class="new-post-btn" onclick="openModal('post')" data-i18n="new_post">+ New Post</button>
+    </div>
+
+    <!-- Posts will be rendered here -->
+    <div id="posts-container"></div>
+  </main>
+
+  <!-- Right sidebar -->
+  <aside class="sidebar-right">
+
+    <!-- Ad widget -->
+    <div class="ad-widget">
+      <div class="ad-label" data-i18n="sponsored">Sponsored</div>
+      <div class="ad-content">Deploy AI Apps Fast</div>
+      <div class="ad-sub">Scale your ML models in minutes — no DevOps needed.</div>
+      <button class="ad-btn">Try Free →</button>
+    </div>
+
+    <!-- Stats widget -->
+    <div class="widget">
+      <div class="widget-title">📊 <span data-i18n="community_stats">Community Stats</span></div>
+      <div class="stats-grid">
+        <div class="stat-item">
+          <span class="stat-value">1.2M</span>
+          <span class="stat-label" data-i18n="stat_members">Members</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value">84K</span>
+          <span class="stat-label" data-i18n="stat_online">Online Now</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value">340K</span>
+          <span class="stat-label" data-i18n="stat_posts">Posts</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value">98</span>
+          <span class="stat-label" data-i18n="stat_countries">Countries</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trending topics -->
+    <div class="widget">
+      <div class="widget-title">⚡ <span data-i18n="trending_now">Trending Now</span></div>
+      <div id="trending-list"></div>
+    </div>
+
+    <!-- Online users -->
+    <div class="widget">
+      <div class="widget-title">🟢 <span data-i18n="online_now">Online Now</span></div>
+      <div class="online-list" id="online-list"></div>
+    </div>
+
+  </aside>
+</div>
+
+<!-- New Post Modal -->
+<div class="modal-overlay" id="modal-post">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('post')">✕</button>
+    <div class="modal-title" data-i18n="modal_post_title">Create a Discussion</div>
+    <div class="form-group">
+      <label class="form-label" data-i18n="form_title">TITLE</label>
+      <input type="text" class="form-input" placeholder="What's on your mind?" data-i18n-placeholder="title_placeholder">
+    </div>
+    <div class="form-group">
+      <label class="form-label" data-i18n="form_topic">TOPIC</label>
+      <select class="form-select">
+        <option>AI & LLMs</option>
+        <option>Cybersecurity</option>
+        <option>Startups</option>
+        <option>Dev Tools</option>
+        <option>Web3</option>
+        <option>Mobile</option>
+        <option>General</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label" data-i18n="form_body">CONTENT</label>
+      <textarea class="form-textarea" placeholder="Write your thoughts..."></textarea>
+    </div>
+    <div class="form-group">
+      <label class="form-label" data-i18n="form_lang">LANGUAGE</label>
+      <select class="form-select">
+        <option>English</option>
+        <option>Русский</option>
+        <option>O'zbek</option>
+      </select>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('post')" data-i18n="cancel">Cancel</button>
+      <button class="btn btn-primary" data-i18n="publish">Publish</button>
+    </div>
+  </div>
+</div>
+
+<!-- Login Modal -->
+<div class="modal-overlay" id="modal-login">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('login')">✕</button>
+    <div class="modal-title" data-i18n="login_title">Welcome back</div>
+    <div class="form-group">
+      <label class="form-label">EMAIL</label>
+      <input type="email" class="form-input" placeholder="your@email.com">
+    </div>
+    <div class="form-group">
+      <label class="form-label">PASSWORD</label>
+      <input type="password" class="form-input" placeholder="••••••••">
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('login')">Cancel</button>
+      <button class="btn btn-primary" data-i18n="login">Log in</button>
+    </div>
+  </div>
+</div>
+
+<!-- Signup Modal -->
+<div class="modal-overlay" id="modal-signup">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('signup')">✕</button>
+    <div class="modal-title" data-i18n="signup_title">Join Nexus</div>
+    <div class="form-group">
+      <label class="form-label">USERNAME</label>
+      <input type="text" class="form-input" placeholder="cooldev42">
+    </div>
+    <div class="form-group">
+      <label class="form-label">EMAIL</label>
+      <input type="email" class="form-input" placeholder="your@email.com">
+    </div>
+    <div class="form-group">
+      <label class="form-label">PASSWORD</label>
+      <input type="password" class="form-input" placeholder="Min. 12 characters">
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('signup')">Cancel</button>
+      <button class="btn btn-primary" data-i18n="signup">Create Account</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// =====================
+// TRANSLATIONS
+// =====================
+const translations = {
+  en: {
+    ssl: "256-bit SSL Encrypted",
+    anon: "Anonymous Posting Available",
+    users: "84,291 Members Online",
+    login: "Log in",
+    signup: "Sign up",
+    nav_main: "Main",
+    nav_feed: "Feed",
+    nav_trending: "Trending",
+    nav_top: "Top Posts",
+    nav_topics: "Topics",
+    sort_hot: "🔥 Hot",
+    sort_new: "✨ New",
+    sort_top: "📈 Top",
+    sort_rising: "⚡ Rising",
+    new_post: "+ New Post",
+    sponsored: "Sponsored",
+    community_stats: "Community Stats",
+    stat_members: "Members",
+    stat_online: "Online Now",
+    stat_posts: "Posts",
+    stat_countries: "Countries",
+    trending_now: "Trending Now",
+    online_now: "Online Now",
+    modal_post_title: "Create a Discussion",
+    form_title: "TITLE",
+    form_topic: "TOPIC",
+    form_body: "CONTENT",
+    form_lang: "LANGUAGE",
+    cancel: "Cancel",
+    publish: "Publish",
+    login_title: "Welcome back",
+    signup_title: "Join Nexus",
+    search_placeholder: "Search discussions...",
+    title_placeholder: "What's on your mind?",
+  },
+  ru: {
+    ssl: "256-битное SSL шифрование",
+    anon: "Доступна анонимная публикация",
+    users: "84 291 участников онлайн",
+    login: "Войти",
+    signup: "Регистрация",
+    nav_main: "Главная",
+    nav_feed: "Лента",
+    nav_trending: "В тренде",
+    nav_top: "Топ постов",
+    nav_topics: "Темы",
+    sort_hot: "🔥 Горячее",
+    sort_new: "✨ Новое",
+    sort_top: "📈 Топ",
+    sort_rising: "⚡ Растущее",
+    new_post: "+ Новый пост",
+    sponsored: "Реклама",
+    community_stats: "Статистика",
+    stat_members: "Участников",
+    stat_online: "Онлайн",
+    stat_posts: "Постов",
+    stat_countries: "Стран",
+    trending_now: "В тренде",
+    online_now: "Онлайн",
+    modal_post_title: "Создать обсуждение",
+    form_title: "ЗАГОЛОВОК",
+    form_topic: "ТЕМА",
+    form_body: "СОДЕРЖАНИЕ",
+    form_lang: "ЯЗЫК",
+    cancel: "Отмена",
+    publish: "Опубликовать",
+    login_title: "Добро пожаловать",
+    signup_title: "Присоединиться",
+    search_placeholder: "Поиск обсуждений...",
+    title_placeholder: "Что у вас на уме?",
+  },
+  uz: {
+    ssl: "256-bit SSL shifrlash",
+    anon: "Anonim post yozish mumkin",
+    users: "84 291 nafar onlayn",
+    login: "Kirish",
+    signup: "Ro'yxatdan o'tish",
+    nav_main: "Asosiy",
+    nav_feed: "Lenta",
+    nav_trending: "Trend",
+    nav_top: "Top postlar",
+    nav_topics: "Mavzular",
+    sort_hot: "🔥 Qizg'in",
+    sort_new: "✨ Yangi",
+    sort_top: "📈 Top",
+    sort_rising: "⚡ O'suvchi",
+    new_post: "+ Yangi post",
+    sponsored: "Reklama",
+    community_stats: "Jamiyat statistikasi",
+    stat_members: "A'zolar",
+    stat_online: "Onlayn",
+    stat_posts: "Postlar",
+    stat_countries: "Mamlakatlar",
+    trending_now: "Hozir trend",
+    online_now: "Onlayn",
+    modal_post_title: "Muhokama yaratish",
+    form_title: "SARLAVHA",
+    form_topic: "MAVZU",
+    form_body: "MAZMUN",
+    form_lang: "TIL",
+    cancel: "Bekor qilish",
+    publish: "Nashr qilish",
+    login_title: "Xush kelibsiz",
+    signup_title: "Nexusga qo'shiling",
+    search_placeholder: "Muhokamalarni qidiring...",
+    title_placeholder: "Nimani o'ylayapsiz?",
+  }
+};
+
+let currentLang = 'en';
+
+function setLang(lang) {
+  currentLang = lang;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector(`.lang-btn[onclick="setLang('${lang}')"]`).classList.add('active');
+  
+  const t = translations[lang];
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (t[key]) el.textContent = t[key];
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    const key = el.getAttribute('data-i18n-placeholder');
+    if (t[key]) el.placeholder = t[key];
+  });
+
+  renderPosts();
+}
+
+// =====================
+// POST DATA
+// =====================
+const posts = [
+  {
+    id: 1,
+    author: "alex_ml",
+    avatar_bg: "#00e5ff20",
+    avatar_color: "#00e5ff",
+    avatar_letter: "A",
+    time: "2h ago",
+    tag: "AI & LLMs",
+    tag_color: "#00e5ff20",
+    tag_text_color: "#00e5ff",
+    hot: true,
+    title: {
+      en: "GPT-5 vs Claude 4 — Real Benchmark Results (Not Marketing)",
+      ru: "GPT-5 против Claude 4 — реальные бенчмарки (без маркетинга)",
+      uz: "GPT-5 vs Claude 4 — Haqiqiy benchmark natijalari (marketing emas)"
+    },
+    excerpt: {
+      en: "I spent 3 weeks running systematic tests across 12 domains. The results might surprise you — neither model dominates across the board.",
+      ru: "Я провёл 3 недели с систематическими тестами по 12 областям. Результаты могут удивить — ни одна модель не доминирует везде.",
+      uz: "Men 12 soha bo'yicha 3 hafta davomida tizimli testlar o'tkazdim. Natijalar siz uchun kutilmagan bo'lishi mumkin."
+    },
+    upvotes: 2847,
+    comments: 394,
+    lang: "EN"
+  },
+  {
+    id: 2,
+    author: "sec_researcher",
+    avatar_bg: "#ef444420",
+    avatar_color: "#ef4444",
+    avatar_letter: "S",
+    time: "4h ago",
+    tag: "Cybersecurity",
+    tag_color: "#ef444420",
+    tag_text_color: "#ef4444",
+    hot: false,
+    title: {
+      en: "Zero-day in popular npm package affecting 4M+ projects — patch now",
+      ru: "Zero-day в популярном npm пакете затрагивает 4M+ проектов — патчите сейчас",
+      uz: "Mashhur npm paketida zero-day zaiflik 4M+ loyihaga ta'sir qiladi"
+    },
+    excerpt: {
+      en: "Discovered a critical RCE vulnerability that has been silently sitting in the codebase since 2019. Full disclosure after 90-day window.",
+      ru: "Обнаружена критическая RCE уязвимость, которая тихо сидела в кодовой базе с 2019 года.",
+      uz: "2019 yildan beri kodlar bazasida yashiringan kritik RCE zaiflik aniqlandi."
+    },
+    upvotes: 1923,
+    comments: 281,
+    lang: "EN"
+  },
+  {
+    id: 3,
+    author: "startup_igor",
+    avatar_bg: "#7c3aed20",
+    avatar_color: "#a78bfa",
+    avatar_letter: "И",
+    time: "6h ago",
+    tag: "Startups",
+    tag_color: "#7c3aed20",
+    tag_text_color: "#a78bfa",
+    hot: false,
+    title: {
+      en: "We hit $1M ARR with 2 engineers and $0 marketing budget",
+      ru: "Мы достигли $1M ARR с 2 инженерами и нулевым маркетинговым бюджетом",
+      uz: "Biz 2 dasturchi va $0 marketing byudjeti bilan $1M ARR ga erishdik"
+    },
+    excerpt: {
+      en: "18 months ago I posted here asking for feedback on a B2B SaaS idea. Here's the full breakdown of what worked and what didn't.",
+      ru: "18 месяцев назад я опубликовал здесь пост, прося обратной связи по идее B2B SaaS. Вот полный разбор того, что сработало.",
+      uz: "18 oy oldin men bu yerda B2B SaaS g'oyam haqida fikr so'ragan edim. Mana nima ishladi va nima ishlamadi."
+    },
+    upvotes: 3412,
+    comments: 567,
+    lang: "RU"
+  },
+  {
+    id: 4,
+    author: "doniyor_dev",
+    avatar_bg: "#10b98120",
+    avatar_color: "#10b981",
+    avatar_letter: "D",
+    time: "8h ago",
+    tag: "Dev Tools",
+    tag_color: "#10b98120",
+    tag_text_color: "#10b981",
+    hot: true,
+    title: {
+      en: "I built an AI code reviewer that saved our team 40 hours/month",
+      ru: "Я создал AI-ревьюер кода, который сэкономил нашей команде 40 часов в месяц",
+      uz: "Men jamoamga oyiga 40 soat tejagan AI kod tekshiruvchi yaratdim"
+    },
+    excerpt: {
+      en: "Open source, free to use. Integrates with GitHub Actions, GitLab CI, and runs locally. Details inside.",
+      ru: "Open source, бесплатно. Интегрируется с GitHub Actions, GitLab CI, работает локально.",
+      uz: "Ochiq manba, bepul. GitHub Actions, GitLab CI bilan integratsiya va lokal ishlash."
+    },
+    upvotes: 1567,
+    comments: 203,
+    lang: "UZ"
+  },
+  {
+    id: 5,
+    author: "crypto_maria",
+    avatar_bg: "#f59e0b20",
+    avatar_color: "#f59e0b",
+    avatar_letter: "M",
+    time: "12h ago",
+    tag: "Web3",
+    tag_color: "#f59e0b20",
+    tag_text_color: "#f59e0b",
+    hot: false,
+    title: {
+      en: "The honest state of DeFi in 2026 — what actually works now",
+      ru: "Честное состояние DeFi в 2026 году — что реально работает сейчас",
+      uz: "2026 yilda DeFi ning haqiqiy holati — nima aslida ishlaydi"
+    },
+    excerpt: {
+      en: "Cut through the hype. After 4 years in the space, here's my objective take on what protocols deliver real value versus what's still vaporware.",
+      ru: "Без хайпа. После 4 лет в этой сфере — моя объективная оценка того, какие протоколы дают реальную ценность.",
+      uz: "Reklama va shov-shuvsiz. 4 yillik tajribadan so'ng qaysi protokollar haqiqiy qiymat berishi haqida."
+    },
+    upvotes: 891,
+    comments: 142,
+    lang: "EN"
+  }
+];
+
+function renderPosts() {
+  const container = document.getElementById('posts-container');
+  container.innerHTML = '';
+  
+  posts.forEach((post, i) => {
+    const title = post.title[currentLang] || post.title['en'];
+    const excerpt = post.excerpt[currentLang] || post.excerpt['en'];
+    
+    const card = document.createElement('div');
+    card.className = 'post-card';
+    card.style.animationDelay = `${0.05 + i * 0.05}s`;
+    
+    card.innerHTML = `
+      <div class="post-header">
+        <div class="avatar" style="background:${post.avatar_bg};color:${post.avatar_color}">${post.avatar_letter}</div>
+        <div class="post-meta">
+          <div class="post-author">${post.author}</div>
+          <div class="post-time">${post.time}</div>
+        </div>
+        <span class="post-tag" style="background:${post.tag_color};color:${post.tag_text_color}">${post.tag}</span>
+        ${post.hot ? '<span class="hot-badge">HOT</span>' : ''}
+      </div>
+      <div class="post-title">${title}</div>
+      <div class="post-excerpt">${excerpt}</div>
+      <div class="post-footer">
+        <button class="post-action upvoted">▲ ${post.upvotes.toLocaleString()}</button>
+        <button class="post-action">💬 ${post.comments}</button>
+        <button class="post-action">↗ Share</button>
+        <span class="lang-flag">${post.lang}</span>
+      </div>
+    `;
+    
+    container.appendChild(card);
+  });
+}
+
+// =====================
+// TRENDING
+// =====================
+const trending = [
+  { name: "GPT-5 Release", count: "12.4K posts", trend: "+840%" },
+  { name: "Rust vs Zig", count: "8.1K posts", trend: "+320%" },
+  { name: "AI Agents 2026", count: "6.7K posts", trend: "+210%" },
+  { name: "Web3 DeFi", count: "4.2K posts", trend: "+95%" },
+  { name: "DevTools AI", count: "3.8K posts", trend: "+76%" },
+];
+
+function renderTrending() {
+  const list = document.getElementById('trending-list');
+  trending.forEach((t, i) => {
+    list.innerHTML += `
+      <div class="topic-item">
+        <div class="topic-rank">${i + 1}</div>
+        <div class="topic-info">
+          <div class="topic-name">${t.name}</div>
+          <div class="topic-count">${t.count}</div>
+        </div>
+        <div class="topic-trend">${t.trend}</div>
+      </div>
+    `;
+  });
+}
+
+// =====================
+// ONLINE USERS
+// =====================
+const onlineUsers = [
+  { letter: "K", bg: "#00e5ff20", color: "#00e5ff", name: "karim_ai", loc: "🇩🇪 Berlin" },
+  { letter: "S", bg: "#ef444420", color: "#ef4444", name: "sarah_dev", loc: "🇺🇸 SF" },
+  { letter: "A", bg: "#7c3aed20", color: "#a78bfa", name: "anvar_uz", loc: "🇺🇿 Tashkent" },
+  { letter: "L", bg: "#10b98120", color: "#10b981", name: "li_wei", loc: "🇨🇳 Shanghai" },
+];
+
+function renderOnline() {
+  const list = document.getElementById('online-list');
+  onlineUsers.forEach(u => {
+    list.innerHTML += `
+      <div class="online-user">
+        <div class="online-avatar" style="background:${u.bg};color:${u.color}">
+          ${u.letter}
+          <div class="online-dot"></div>
+        </div>
+        <div class="online-name">${u.name}</div>
+        <div class="online-location">${u.loc}</div>
+      </div>
+    `;
+  });
+}
+
+// =====================
+// MODALS
+// =====================
+function openModal(id) {
+  document.getElementById(`modal-${id}`).classList.add('open');
+}
+
+function closeModal(id) {
+  document.getElementById(`modal-${id}`).classList.remove('open');
+}
+
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+  overlay.addEventListener('click', (e) => {
+    if (e.target === overlay) {
+      overlay.classList.remove('open');
+    }
+  });
+});
+
+// Sort buttons
+document.querySelectorAll('.sort-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.sort-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  });
+});
+
+// Nav items
+document.querySelectorAll('.nav-item').forEach(item => {
+  item.addEventListener('click', () => {
+    document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+    item.classList.add('active');
+  });
+});
+
+// =====================
+// INIT
+// =====================
+renderPosts();
+renderTrending();
+renderOnline();
+</script>
+</body>
+</html>
